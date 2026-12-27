@@ -21,26 +21,33 @@ bool isNanoBanana2Family(String model) {
   if (model == 'nano-banana-2-lite') return false;
   return model == 'nano-banana-2' ||
       model == 'nano-banana-2.1' ||
-      model.startsWith('nano-banana-2-');
+      model == 'nano-banana-3' ||
+      model.startsWith('nano-banana-2-') ||
+      model.startsWith('nano-banana-3-');
 }
 
-/// vip / 2.5 高清渠道：aspectRatio 传像素值（按 1K/2K/4K 档）
+/// vip / flare / sunburst：aspectRatio 传像素值（按 1K/2K/4K 档）
 bool gptUsesPixelSize(String model) {
   return model == 'gpt-image-2-vip' ||
       model == 'gpt-image-2.5-sunburst' ||
-      model == 'gpt-image-2.5-flare';
+      model == 'gpt-image-2.5-flare' ||
+      model == 'gpt-image-2.6-sunburst' ||
+      model == 'gpt-image-2.6-flare';
 }
 
 bool gptSupportsTransparentBackground(String model) {
   return model == 'gpt-image-2-vip' ||
       model == 'gpt-image-2.5-sunburst' ||
-      model == 'gpt-image-2.5-flare';
+      model == 'gpt-image-2.5-flare' ||
+      model == 'gpt-image-2.6' ||
+      model == 'gpt-image-2.6-sunburst' ||
+      model == 'gpt-image-2.6-flare';
 }
 
 /// 按模型返回可选 quality；空列表表示不展示（也不强制传）。
 List<String> gptQualityOptions(String model) {
   return switch (model) {
-    // 文档：sunburst 不支持 auto
+    // 文档：2.5-sunburst 不支持 auto
     'gpt-image-2.5-sunburst' => const [
         'low',
         'medium',
@@ -48,10 +55,13 @@ List<String> gptQualityOptions(String model) {
         'xhigh',
         'max',
       ],
-    // 文档：flare 不支持 auto
-    'gpt-image-2.5-flare' => const ['low', 'medium', 'high'],
+    // 文档：2.5-flare / 2.6 flare&sunburst 仅 low/medium/high
+    'gpt-image-2.5-flare' ||
+    'gpt-image-2.6-flare' ||
+    'gpt-image-2.6-sunburst' =>
+      const ['low', 'medium', 'high'],
     'gpt-image-2-vip' => const ['medium'],
-    'gpt-image-2' || 'gpt-image-2.5' => const ['auto'],
+    'gpt-image-2' || 'gpt-image-2.5' || 'gpt-image-2.6' => const ['auto'],
     _ => const <String>[],
   };
 }
