@@ -1,4 +1,5 @@
-# Tag current pubspec version and push. Release binary: build locally, upload manually.
+﻿# Optional: tag current pubspec version and push (for source checkout).
+# Binary packaging: run .\tool\build_single.ps1 locally.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -36,8 +37,4 @@ git push origin $tag
 
 Write-Host ""
 Write-Host "Pushed $tag."
-Write-Host "Next (manual release):"
-Write-Host "  1. .\tool\build_single.ps1"
-Write-Host "  2. Upload build\ImageGen-$version.exe to"
-Write-Host "     https://github.com/OrigamiOrigamiOrigami/ImageGen/releases/new?tag=$tag"
-Write-Host "  Or: gh release create $tag `"build\ImageGen-$version.exe`" --title `"ImageGen $version`" --notes `"...`""
+Write-Host "Package locally: .\tool\build_single.ps1  →  build\ImageGen-$version.exe"
