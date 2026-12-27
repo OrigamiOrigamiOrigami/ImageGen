@@ -1,4 +1,4 @@
-# Tag current pubspec version and push — GitHub Actions builds & publishes the Release.
+# Tag current pubspec version and push. Release binary: build locally, upload manually.
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
@@ -35,5 +35,9 @@ git tag $tag
 git push origin $tag
 
 Write-Host ""
-Write-Host "Pushed $tag. GitHub Actions will build ImageGen-$version.exe and publish the Release."
-Write-Host "Watch: https://github.com/OrigamiOrigamiOrigami/ImageGen/actions"
+Write-Host "Pushed $tag."
+Write-Host "Next (manual release):"
+Write-Host "  1. .\tool\build_single.ps1"
+Write-Host "  2. Upload build\ImageGen-$version.exe to"
+Write-Host "     https://github.com/OrigamiOrigamiOrigami/ImageGen/releases/new?tag=$tag"
+Write-Host "  Or: gh release create $tag `"build\ImageGen-$version.exe`" --title `"ImageGen $version`" --notes `"...`""
