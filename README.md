@@ -37,23 +37,19 @@ flutter run -d windows
 
 ## 打包
 
-详细说明（绿色版 / 单文件 exe / 安装包 / 更新日志）见 **[说明.md](说明.md)**。
-
-快速命令：
-
 ```powershell
 flutter build windows --release          # 标准 Release 文件夹
 .\tool\build_portable.ps1                # 绿色版（文件夹 + zip）
-.\tool\build_single.ps1                  # 单文件 exe（推荐便携 / 本机发版）
+.\tool\build_single.ps1                  # 单文件 exe（推荐便携）
 .\tool\build_installer.ps1               # Setup 安装包（需 Inno Setup）
 ```
 
 标准 Release 输出：`build\windows\x64\runner\Release\`  
-本机发版与更新说明见 [说明.md](说明.md#本机发版打包)。
+单文件产物：`build\ImageGen-{版本}.exe`
+
+更细的本机发版步骤、数据目录细节与更新日志写在本地 `说明.md`（已 gitignore，不上传仓库）。
 
 ## 配置与数据目录
-
-详见 [说明.md](说明.md#数据与配置目录)。摘要：
 
 | 项目 | 路径 |
 |------|------|

@@ -11,6 +11,9 @@ pubspec.lock
 assets/fonts/*.ttf
 assets/fonts/*.otf
 
+# 内部开发/打包说明，仅本地保留，勿上传
+说明.md
+
 *.iml
 .idea/
 .vscode/
