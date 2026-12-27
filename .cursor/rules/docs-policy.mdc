@@ -1,0 +1,10 @@
+---
+description: Distinguish public vs private documentation for this repo
+alwaysApply: true
+---
+
+# Documentation policy
+
+- **Public (commit OK):** `README.md` and other formal, user-facing notes — concise, no personal paths, no private workflow drafts.
+- **Private (never commit):** `说明.md`, `*.local.md`, `docs/private/**` — local packaging steps, detailed changelogs drafts, internal memos. These are gitignored.
+- Do not re-add ignored private docs to git. Prefer updating local `说明.md` for ourselves; keep the GitHub README formal and short.
